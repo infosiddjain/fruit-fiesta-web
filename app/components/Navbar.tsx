@@ -10,7 +10,7 @@ const LINKS = [
   { href: "/#play", label: "Play now" },
   { href: "/#features", label: "Features" },
   { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {

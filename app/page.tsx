@@ -1,16 +1,15 @@
 import {
-  LuArrowRight, LuBadgeCheck, LuCalendarCheck, LuClock, LuEyeOff, LuHeart, LuMail, LuSmartphone,
+  LuArrowRight, LuBadgeCheck, LuCalendarCheck, LuClock, LuEyeOff, LuHeart, LuSmartphone,
   LuSparkles, LuStar, LuTrophy, LuVibrate, LuWifiOff,
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
-import { ContactForm } from "./components/ContactForm";
 import { Footer } from "./components/Footer";
 import { LogoMark } from "./components/Logo";
 import { MemoryDemo } from "./components/MemoryDemo";
 import { Navbar } from "./components/Navbar";
 import { PhoneMockup } from "./components/PhoneMockup";
 import { StoreButtons } from "./components/StoreButtons";
-import { C, CATEGORIES, FRUITS, GAMES, SITE } from "./lib/site";
+import { C, CATEGORIES, FRUITS, GAMES } from "./lib/site";
 
 export default function Home() {
   return (
@@ -24,7 +23,6 @@ export default function Home() {
         <PlayNow />
         <Features />
         <About />
-        <Contact />
         <Download />
       </main>
       <Footer />
@@ -306,37 +304,6 @@ function About() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="bg-ivory px-6 py-24">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <div>
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-sienna">
-            <LuMail className="h-3.5 w-3.5" /> Contact
-          </p>
-          <h2 className="font-display text-4xl font-bold leading-tight tracking-tight text-noir sm:text-5xl">We&apos;d love to hear from you.</h2>
-          <p className="mt-4 text-lg leading-relaxed text-mauve">
-            Found a bug, have an idea for a new fruit game, or just want to say hi? Send us a note and a real person will reply.
-          </p>
-          <a href={`mailto:${SITE.email}`} className="mt-8 flex items-center gap-4 rounded-3xl bg-cream p-5 transition hover:bg-blush/30">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sienna text-ivory">
-              <LuMail className="h-6 w-6" />
-            </span>
-            <span>
-              <span className="block text-xs font-bold uppercase tracking-wider text-mauve">Email us</span>
-              <span className="block font-display text-lg font-bold text-noir">{SITE.email}</span>
-            </span>
-          </a>
-          <p className="mt-4 flex items-center gap-2 text-sm text-mauve">
-            <LuClock className="h-4 w-4" /> Replies within 2 business days
-          </p>
-        </div>
-        <ContactForm />
       </div>
     </section>
   );

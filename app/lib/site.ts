@@ -8,8 +8,9 @@ import { LuBrain, LuCircleHelp, LuGamepad2, LuLayers, LuMousePointerClick, LuSea
 // Replace with your real details before launch.
 export const SITE = {
   name: "Fruit Fiesta",
-  url: "https://fruitfiesta.app",
-  email: "support@fruitfiesta.app",
+  developer: "Siddharth Jain",
+  url: "https://fruit-fiesta-web.vercel.app",
+  email: "infosiddjain@gmail.com",
   appStore: "#download",
   playStore: "#download",
 };
@@ -65,7 +66,7 @@ export const GAMES: Game[] = [
   { title: "Word Scramble", tagline: "Unscramble the letters to name the fruit. Hints cost points.", category: "words", Icon: LuType, color: C.mauve, difficulty: "Hard", minutes: 3 },
 ];
 
-export const PRIVACY_UPDATED = "September 28, 2026";
+export const PRIVACY_UPDATED = "October 5, 2026";
 
 export const PRIVACY_SECTIONS: { id: string; title: string; body: string[] }[] = [
   {
@@ -95,7 +96,7 @@ export const PRIVACY_SECTIONS: { id: string; title: string; body: string[] }[] =
     id: "contact",
     title: "When you contact us",
     body: [
-      "If you write to us through the contact form or by email, your own email app sends the message. We receive only what you choose to include and use it solely to reply to you.",
+      "If you use the contact form, the topic, name, email and message you enter are sent securely to our inbox through our form provider, Hub Form. If you email us directly, we receive only what you choose to include. Either way, we use it solely to reply to you.",
       "We delete support emails once the conversation is resolved.",
     ],
   },

@@ -17,11 +17,14 @@ export function Footer() {
           </a>
         </div>
         <FooterCol title="Explore" links={[["/#games", "Games"], ["/#play", "Play in browser"], ["/#features", "Features"], ["/#download", "Download"]]} />
-        <FooterCol title="Company" links={[["/#about", "About"], ["/#contact", "Contact"], ["/privacy", "Privacy policy"]]} />
+        <FooterCol title="Company" links={[["/#about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy policy"]]} />
       </div>
       <div className="border-t border-ivory/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs sm:flex-row">
           <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <p>
+            Developed by <span className="font-semibold text-gilt">{SITE.developer}</span>
+          </p>
           <Link href="/privacy" className="hover:text-ivory">Privacy policy</Link>
         </div>
       </div>
@@ -36,7 +39,7 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
       <ul className="space-y-2.5 text-sm">
         {links.map(([href, label]) => (
           <li key={href}>
-            {href.startsWith("/privacy") ? (
+            {!href.startsWith("/#") ? (
               <Link href={href} className="transition hover:text-ivory">{label}</Link>
             ) : (
               <a href={href} className="transition hover:text-ivory">{label}</a>
