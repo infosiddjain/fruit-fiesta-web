@@ -7,8 +7,11 @@ import { Navbar } from "../components/Navbar";
 import { SITE } from "../lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact — Fruit Fiesta",
+  title: "Contact",
   description: "Questions, bug reports or an idea for a new fruit game? Send the Fruit Fiesta team a message.",
+  alternates: { canonical: "/contact" },
+  openGraph: { type: "website", siteName: "Fruit Fiesta", url: "/contact", images: "/opengraph-image.png", title: "Contact — Fruit Fiesta", description: "Questions, bug reports or an idea for a new fruit game? Send the Fruit Fiesta team a message." },
+  twitter: { card: "summary_large_image", images: "/opengraph-image.png", title: "Contact — Fruit Fiesta", description: "Questions, bug reports or an idea for a new fruit game? Send the Fruit Fiesta team a message." },
 };
 
 const REASONS = [

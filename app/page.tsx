@@ -9,11 +9,35 @@ import { MemoryDemo } from "./components/MemoryDemo";
 import { Navbar } from "./components/Navbar";
 import { PhoneMockup } from "./components/PhoneMockup";
 import { StoreButtons } from "./components/StoreButtons";
-import { C, CATEGORIES, FRUITS, GAMES } from "./lib/site";
+import { C, CATEGORIES, FRUITS, GAMES, SITE } from "./lib/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "en" },
+    {
+      "@type": "MobileApplication",
+      name: SITE.name,
+      url: SITE.url,
+      image: `${SITE.url}/icon-512.png`,
+      description: "Six bite-sized fruit games across brain, arcade and word categories. No ads, no accounts, no tracking.",
+      operatingSystem: "iOS, Android",
+      applicationCategory: "GameApplication",
+      author: { "@type": "Person", name: SITE.developer },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    {
+      "@type": "ItemList",
+      name: "Fruit Fiesta games",
+      itemListElement: GAMES.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.title, description: g.tagline })),
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Navbar />
       <main className="flex-1 overflow-x-hidden">
         <Hero />
