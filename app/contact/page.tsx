@@ -70,10 +70,6 @@ export default function ContactPage() {
                 <LuShieldCheck className="h-4 w-4" /> How we handle your message
               </Link>
             </div>
-            <div className="mt-6">
-              <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-mauve">Follow us</p>
-              <SocialLinks light />
-            </div>
           </div>
           <ContactForm />
         </div>
