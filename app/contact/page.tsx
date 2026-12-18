@@ -4,6 +4,7 @@ import { LuBug, LuClock, LuLightbulb, LuMail, LuMessageSquare, LuShieldCheck } f
 import { ContactForm } from "../components/ContactForm";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
+import { SocialLinks } from "../components/SocialLinks";
 import { SITE } from "../lib/site";
 
 export const metadata: Metadata = {
@@ -68,6 +69,10 @@ export default function ContactPage() {
               <Link href="/privacy" className="flex items-center gap-2 underline-offset-4 hover:text-crimson hover:underline">
                 <LuShieldCheck className="h-4 w-4" /> How we handle your message
               </Link>
+            </div>
+            <div className="mt-6">
+              <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-mauve">Follow us</p>
+              <SocialLinks light />
             </div>
           </div>
           <ContactForm />

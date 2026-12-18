@@ -21,7 +21,7 @@ const jsonLd = {
       url: SITE.url,
       image: `${SITE.url}/icon-512.png`,
       description: "Six bite-sized fruit games across brain, arcade and word categories. No ads, no accounts, no tracking.",
-      operatingSystem: "iOS, Android",
+      operatingSystem: "Android",
       applicationCategory: "GameApplication",
       author: { "@type": "Person", name: SITE.developer },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -318,7 +318,7 @@ function About() {
           </p>
           <div className="mt-8 grid grid-cols-2 gap-4">
             {[
-              { Icon: LuSmartphone, t: "iOS and Android", c: C.crimson },
+              { Icon: LuSmartphone, t: "Made for Android", c: C.crimson },
               { Icon: LuHeart, t: "All ages welcome", c: C.sienna },
             ].map(({ Icon, t, c }) => (
               <div key={t} className="flex items-center gap-3 rounded-2xl bg-ivory p-4 shadow-sm">
@@ -327,6 +327,17 @@ function About() {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-sm font-medium text-mauve">
+            Developed by{" "}
+            <a
+              href={SITE.developerPlayStore}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-crimson underline-offset-4 hover:underline"
+            >
+              {SITE.developer}
+            </a>
+          </p>
         </div>
       </div>
     </section>

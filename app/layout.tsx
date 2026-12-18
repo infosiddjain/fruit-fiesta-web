@@ -8,7 +8,7 @@ const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["lati
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 const description =
-  "Six bite-sized fruit games across brain, arcade and word categories. No ads, no accounts, no tracking. Download Fruit Fiesta for iOS and Android.";
+  "Six bite-sized fruit games across brain, arcade and word categories. No ads, no accounts, no tracking. Download Fruit Fiesta for Android.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   category: "games",
   keywords: [
     "fruit games", "mini games", "brain games", "memory match", "word scramble", "fruit quiz",
-    "arcade games", "casual games", "puzzle games", "no ads games", "kids games", "iOS games", "Android games",
+    "arcade games", "casual games", "puzzle games", "no ads games", "kids games", "Android games",
   ],
   alternates: { canonical: "/" },
   openGraph: {

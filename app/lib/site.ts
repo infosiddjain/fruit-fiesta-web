@@ -5,15 +5,22 @@ import {
 } from "react-icons/gi";
 import { LuBrain, LuCircleHelp, LuGamepad2, LuLayers, LuMousePointerClick, LuSearch, LuShoppingBasket, LuType } from "react-icons/lu";
 
-// Replace with your real details before launch.
 export const SITE = {
   name: "Fruit Fiesta",
-  developer: "Siddharth Jain",
+  developer: "Siddharth Gauri",
   url: "https://fruit-fiesta-web.vercel.app",
-  email: "infosiddjain@gmail.com",
-  appStore: "#download",
-  playStore: "#download",
+  email: "siddharthgauri.apps@outlook.com",
+  playStore: "https://play.google.com/store/apps/details?id=com.fruitfiesta.game",
+  developerPlayStore: "https://play.google.com/store/apps/developer?id=Siddharth+Gauri",
 };
+
+export const SOCIALS = [
+  { id: "x", label: "X", href: "https://x.com/infosiddjain" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/infosiddjain/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/infosiddjain" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/infosiddjain/" },
+  { id: "play", label: "Google Play Developer", href: "https://play.google.com/store/apps/developer?id=Siddharth+Gauri" },
+] as const;
 
 export const C = {
   // Royal Burgundy: the four brand colors…
