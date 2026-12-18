@@ -46,7 +46,7 @@ export function Footer() {
               {SITE.developer}
             </a>
           </p>
-          <Link href="/privacy" className="hover:text-ivory">Privacy policy</Link>
+
         </div>
       </div>
     </footer>
