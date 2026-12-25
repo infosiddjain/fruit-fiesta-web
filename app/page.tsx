@@ -3,6 +3,7 @@ import {
   LuSparkles, LuStar, LuTrophy, LuVibrate, LuWifiOff,
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
+import { DailyTeaser } from "./components/DailyTeaser";
 import { Footer } from "./components/Footer";
 import { LogoMark } from "./components/Logo";
 import { MemoryDemo } from "./components/MemoryDemo";
@@ -20,7 +21,7 @@ const jsonLd = {
       name: SITE.name,
       url: SITE.url,
       image: `${SITE.url}/icon-512.png`,
-      description: "Six bite-sized fruit games across brain, arcade and word categories. No ads, no accounts, no tracking.",
+      description: "Eight quick brain games with a new daily challenge: riddles, logic, memory and trivia. Offline, no ads, no tracking.",
       operatingSystem: "Android",
       applicationCategory: "GameApplication",
       author: { "@type": "Person", name: SITE.developer },
@@ -42,6 +43,7 @@ export default function Home() {
       <main className="flex-1 overflow-x-hidden">
         <Hero />
         <FruitStrip />
+        <Daily />
         <Categories />
         <Games />
         <PlayNow />
@@ -68,10 +70,10 @@ function SectionHead({ eyebrow, title, body, color = C.crimson }: { eyebrow: str
 
 function Hero() {
   const floaters = [
-    { f: FRUITS[0], cls: "-left-3 top-44 sm:-left-12", r: "-8deg", d: "0s" },
-    { f: FRUITS[2], cls: "right-0 top-4 sm:-right-4", r: "10deg", d: "1.2s" },
-    { f: FRUITS[5], cls: "-left-2 bottom-24 sm:-left-10", r: "6deg", d: "0.6s" },
-    { f: FRUITS[7], cls: "right-2 bottom-10 sm:-right-8", r: "-12deg", d: "1.8s" },
+    { f: FRUITS[0], cls: "max-sm:hidden top-44 -left-12", r: "-8deg", d: "0s" },
+    { f: FRUITS[2], cls: "-right-6 -top-6 sm:-right-4 sm:top-4", r: "10deg", d: "1.2s" },
+    { f: FRUITS[5], cls: "max-sm:hidden bottom-24 -left-10", r: "6deg", d: "0.6s" },
+    { f: FRUITS[7], cls: "-right-5 -bottom-5 sm:-right-8 sm:bottom-10", r: "-12deg", d: "1.8s" },
   ];
   return (
     <section className="relative px-6 pb-16 pt-32 sm:pt-40">
@@ -82,24 +84,24 @@ function Hero() {
         <div className="text-center lg:text-left">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-ivory py-1.5 pl-1.5 pr-4 text-sm font-semibold text-wine shadow-sm">
             <span className="rounded-full bg-sienna px-2.5 py-0.5 text-xs font-bold text-ivory">New</span>
-            6 games, 3 categories, 0 ads
+            A fresh challenge every day
           </p>
           <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-noir sm:text-6xl lg:text-7xl">
-            Squeeze more <span className="relative whitespace-nowrap italic text-crimson">joy<svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 120 12" fill="none" aria-hidden><path d="M2 9c30-7 86-9 116-3" stroke="#a0522d" strokeWidth="4" strokeLinecap="round" /></svg></span> into every break.
+            Give your brain a little <span className="relative whitespace-nowrap italic text-crimson">juice<svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 120 12" fill="none" aria-hidden><path d="M2 9c30-7 86-9 116-3" stroke="#a0522d" strokeWidth="4" strokeLinecap="round" /></svg></span> every day.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-mauve lg:mx-0">
-            Fruit Fiesta is a bright basket of bite-sized games. Match, catch, pop, spell and quiz your way to new high scores, one juicy minute at a time.
+            Riddles, logic, memory and trivia with an orchard twist. Solve five new puzzles a day, keep your streak and play eight quick games, even offline.
           </p>
           <div className="mt-8 flex justify-center lg:justify-start">
             <StoreButtons />
           </div>
-          <a href="#play" className="mt-5 inline-flex items-center gap-2 font-semibold text-crimson transition hover:gap-3">
-            Or play a round in your browser <LuArrowRight className="h-4 w-4" />
+          <a href="#today" className="mt-5 inline-flex items-center gap-2 font-semibold text-crimson transition hover:gap-3">
+            Or try today&apos;s teaser right here <LuArrowRight className="h-4 w-4" />
           </a>
           <dl className="mx-auto mt-10 grid max-w-md grid-cols-3 gap-4 lg:mx-0">
             {[
-              ["6", "mini games"],
-              ["60s", "per round"],
+              [String(GAMES.length), "games"],
+              ["5", "daily puzzles"],
               ["100%", "offline"],
             ].map(([v, l]) => (
               <div key={l} className="rounded-2xl bg-ivory/70 p-3 text-center shadow-sm backdrop-blur">
@@ -146,6 +148,17 @@ function FruitStrip() {
   );
 }
 
+function Daily() {
+  return (
+    <section id="today" className="px-6 pt-24">
+      <div className="mx-auto max-w-3xl">
+        <SectionHead eyebrow="Every day" title="One teaser a day, right here" body="Answer today's question and come back tomorrow for the next. Your streak is saved in this browser." />
+        <DailyTeaser />
+      </div>
+    </section>
+  );
+}
+
 function Categories() {
   return (
     <section className="px-6 py-24">
@@ -184,8 +197,8 @@ function Games() {
   return (
     <section id="games" className="bg-ivory px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHead eyebrow="The game library" title="Six games. Endless high scores." body="Each one takes seconds to learn and a minute to play, with stars, combos and personal bests to chase." color={C.sienna} />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHead eyebrow="The game library" title="Eight games for a sharper mind." body="Each one takes seconds to learn and a few minutes to play, with stars and personal bests to chase." color={C.sienna} />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {GAMES.map((g) => {
             const cat = CATEGORIES.find((c) => c.id === g.category)!;
             return (
@@ -202,7 +215,7 @@ function Games() {
                 <p className="mt-2 leading-relaxed text-mauve">{g.tagline}</p>
                 <div className="mt-5 flex items-center gap-4 text-sm font-semibold text-wine">
                   <span className="inline-flex items-center gap-1.5"><LuClock className="h-4 w-4 text-mauve" /> ~{g.minutes} min</span>
-                  <span className="inline-flex items-center gap-1.5"><LuStar className="h-4 w-4 text-sand" /> {g.difficulty}</span>
+                  <span className="inline-flex items-center gap-1.5"><LuStar className="h-4 w-4 text-sienna" /> {g.difficulty}</span>
                 </div>
               </article>
             );
@@ -244,8 +257,8 @@ function PlayNow() {
 }
 
 const FEATURES: { Icon: IconType; title: string; body: string; color: string }[] = [
-  { Icon: LuTrophy, title: "Stars and trophies", body: "Earn up to three stars per game and unlock seven achievements.", color: C.sand },
-  { Icon: LuCalendarCheck, title: "Daily challenge", body: "A fresh featured game every day keeps your streak alive.", color: C.sienna },
+  { Icon: LuTrophy, title: "Stars and trophies", body: "Earn up to three stars per game and unlock eight achievements.", color: C.umber },
+  { Icon: LuCalendarCheck, title: "Daily challenge", body: "Five new puzzles every day, the same for every player. Finish them to keep your streak.", color: C.sienna },
   { Icon: LuBadgeCheck, title: "Levels and XP", body: "Every round earns XP. Grow from Seedling to Fruit Master.", color: C.crimson },
   { Icon: LuWifiOff, title: "Plays offline", body: "No internet, no account, no waiting. Just open and play.", color: C.burgundy },
   { Icon: LuVibrate, title: "Satisfying feedback", body: "Gentle haptics, springy animations and happy celebrations.", color: C.umber },
@@ -272,11 +285,11 @@ function Features() {
         <div className="mt-20 grid gap-6 rounded-[2.5rem] bg-cream p-8 sm:p-12 md:grid-cols-3">
           {[
             { n: "01", t: "Open the app", b: "A quick splash, a friendly tour and you pick your player name." },
-            { n: "02", t: "Choose a game", b: "Browse by category or jump into today's featured challenge." },
-            { n: "03", t: "Beat your best", b: "Collect stars and XP, then come back tomorrow for your streak." },
+            { n: "02", t: "Choose a game", b: "Browse by category or start with today's challenge." },
+            { n: "03", t: "Beat your best", b: "Collect stars and XP, then come back tomorrow. An optional reminder helps." },
           ].map((s) => (
             <div key={s.n}>
-              <p className="font-display text-5xl font-bold italic text-gilt">{s.n}</p>
+              <p className="font-display text-5xl font-bold italic text-sienna">{s.n}</p>
               <h3 className="mt-2 font-display text-xl font-bold text-noir">{s.t}</h3>
               <p className="mt-1 leading-relaxed text-mauve">{s.b}</p>
             </div>
@@ -358,7 +371,7 @@ function Download() {
               </span>
             ))}
           </div>
-          <h2 className="mx-auto max-w-2xl font-display text-4xl font-bold leading-tight text-cream sm:text-5xl">Ready for a juicy high score?</h2>
+          <h2 className="mx-auto max-w-2xl font-display text-4xl font-bold leading-tight text-cream sm:text-5xl">Ready for today&apos;s challenge?</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-cream/85">Download Fruit Fiesta free and start your streak today.</p>
           <div className="mt-8 flex justify-center">
             <StoreButtons light />

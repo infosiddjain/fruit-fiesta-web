@@ -6,6 +6,7 @@ import { LuDownload, LuMenu, LuX } from "react-icons/lu";
 import { Logo } from "./Logo";
 
 const LINKS = [
+  { href: "/#today", label: "Today" },
   { href: "/#games", label: "Games" },
   { href: "/#play", label: "Play now" },
   { href: "/#features", label: "Features" },

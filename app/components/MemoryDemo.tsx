@@ -124,12 +124,12 @@ export function MemoryDemo() {
           <p className="font-display text-3xl font-bold text-noir">{["Nice try!", "Juicy work!", "Fruit-tastic!"][stars - 1]}</p>
           <div className="flex gap-1" aria-label={`${stars} of 3 stars`}>
             {[0, 1, 2].map((i) => (
-              <LuStar key={i} className={`h-8 w-8 ${i < stars ? "fill-sand text-sand" : "text-linen"}`} />
+              <LuStar key={i} className={`h-8 w-8 ${i < stars ? "fill-sienna text-sienna" : "text-mauve/50"}`} />
             ))}
           </div>
           <p className="font-display text-5xl font-bold text-noir">{score}</p>
           <p className="text-sm text-mauve">
-            {moves} moves in {time}. The app has five more games waiting.
+            {moves} moves in {time}. The app has seven more games waiting.
           </p>
           <button type="button" onClick={reset} className="mt-2 inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 font-bold text-ivory transition hover:-translate-y-0.5">
             <LuRotateCcw className="h-4 w-4" /> Play again

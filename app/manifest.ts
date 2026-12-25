@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
     short_name: SITE.name,
-    description: "Six refined fruit mini games for sharp minds.",
+    description: "Eight quick brain games and a new challenge every day.",
     start_url: "/",
     display: "standalone",
     background_color: C.cream,

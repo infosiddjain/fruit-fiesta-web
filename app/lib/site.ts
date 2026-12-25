@@ -3,7 +3,7 @@ import {
   GiCherry, GiGrapes, GiOrange, GiPear, GiPineapple, GiShinyApple, GiStrawberry, GiWatermelon,
   GiBanana, GiLemon, GiKiwiFruit, GiPeach, GiCarrot, GiCorn, GiMushroom, GiChiliPepper,
 } from "react-icons/gi";
-import { LuBrain, LuCircleHelp, LuGamepad2, LuLayers, LuMousePointerClick, LuSearch, LuShoppingBasket, LuType } from "react-icons/lu";
+import { LuBrain, LuCircleHelp, LuMessageCircleQuestion, LuPuzzle, LuGamepad2, LuLayers, LuMousePointerClick, LuSearch, LuShoppingBasket, LuType } from "react-icons/lu";
 
 export const SITE = {
   name: "Fruit Fiesta",
@@ -57,7 +57,7 @@ export const VEGGIES: Fruit[] = [
 export type Category = { id: string; title: string; blurb: string; Icon: IconType; color: string };
 
 export const CATEGORIES: Category[] = [
-  { id: "brain", title: "Brain Boost", blurb: "Sharpen memory and focus with calm, clever puzzles.", Icon: LuBrain, color: C.crimson },
+  { id: "brain", title: "Brain Boost", blurb: "Riddles, logic and memory, at your own pace.", Icon: LuBrain, color: C.crimson },
   { id: "arcade", title: "Arcade Rush", blurb: "Fast, bright and tap-happy. Test your reflexes.", Icon: LuGamepad2, color: C.sienna },
   { id: "words", title: "Word & Trivia", blurb: "Spell, guess and learn surprising fruit facts.", Icon: LuType, color: C.burgundy },
 ];
@@ -65,15 +65,17 @@ export const CATEGORIES: Category[] = [
 export type Game = { title: string; tagline: string; category: string; Icon: IconType; color: string; difficulty: string; minutes: number };
 
 export const GAMES: Game[] = [
+  { title: "Riddle Basket", tagline: "Original riddles from the orchard and the kitchen, each with its reason.", category: "brain", Icon: LuMessageCircleQuestion, color: C.umber, difficulty: "Medium", minutes: 3 },
+  { title: "Logic Grove", tagline: "Patterns, prices and puzzles. The number rounds are new every time.", category: "brain", Icon: LuPuzzle, color: C.wine, difficulty: "Hard", minutes: 3 },
   { title: "Memory Match", tagline: "Flip cards and pair up every fruit in as few moves as you can.", category: "brain", Icon: LuLayers, color: C.crimson, difficulty: "Easy", minutes: 2 },
   { title: "Veggie Spy", tagline: "One vegetable hides in the fruit basket. Spot it before time runs out.", category: "brain", Icon: LuSearch, color: C.burgundy, difficulty: "Medium", minutes: 1 },
   { title: "Fruit Catch", tagline: "Slide the basket, catch the harvest and dodge the bugs.", category: "arcade", Icon: LuShoppingBasket, color: C.sienna, difficulty: "Medium", minutes: 2 },
   { title: "Fruit Pop", tagline: "Tap fruits the moment they pop up. Build combos for bonus points.", category: "arcade", Icon: LuMousePointerClick, color: C.wine, difficulty: "Easy", minutes: 1 },
-  { title: "Fruit Quiz", tagline: "Ten juicy questions with a speed bonus for quick thinkers.", category: "words", Icon: LuCircleHelp, color: C.umber, difficulty: "Medium", minutes: 3 },
-  { title: "Word Scramble", tagline: "Unscramble the letters to name the fruit. Hints cost points.", category: "words", Icon: LuType, color: C.mauve, difficulty: "Hard", minutes: 3 },
+  { title: "Fruit Quiz", tagline: "Ten questions with a speed bonus, and the fact behind every answer.", category: "words", Icon: LuCircleHelp, color: C.umber, difficulty: "Medium", minutes: 3 },
+  { title: "Word Scramble", tagline: "Unscramble the letters to find the word. Hints cost points.", category: "words", Icon: LuType, color: C.mauve, difficulty: "Hard", minutes: 3 },
 ];
 
-export const PRIVACY_UPDATED = "October 5, 2026";
+export const PRIVACY_UPDATED = "December 25, 2026";
 
 export const PRIVACY_SECTIONS: { id: string; title: string; body: string[] }[] = [
   {
@@ -87,8 +89,8 @@ export const PRIVACY_SECTIONS: { id: string; title: string; body: string[] }[] =
     id: "on-device",
     title: "Information stored on your device",
     body: [
-      "The app saves your player name, scores, stars, XP, level, daily streak and settings (such as haptic feedback) in local storage on your device, so your progress is there the next time you play.",
-      "This data is never uploaded to our servers and is not shared with anyone.",
+      "The app saves your player name, scores, stars, XP, level, daily streak and settings (such as music, sound effects, haptic feedback and reminder time) in local storage on your device, so your progress is there the next time you play.",
+      "This data is never uploaded to our servers and is not shared with anyone. The app itself has no permission to use the internet.",
     ],
   },
   {
@@ -96,7 +98,22 @@ export const PRIVACY_SECTIONS: { id: string; title: string; body: string[] }[] =
     title: "Information we do not collect",
     body: [
       "We do not collect your location, contacts, photos, device identifiers or advertising IDs. The app does not include third-party analytics, advertising or tracking SDKs.",
-      "This website does not use cookies or analytics. The browser demo game keeps its score only in the open page and forgets it when you leave.",
+      "This website does not use cookies or analytics. The browser demo game keeps its score only in the open page and forgets it when you leave. The daily teaser saves your last answer and streak in your browser's local storage. That stays in your browser, and clearing site data removes it.",
+    ],
+  },
+  {
+    id: "reminder",
+    title: "Daily reminder",
+    body: [
+      "The daily reminder in the app is optional and off until you turn it on. On Android 13 and later your phone asks for notification permission first.",
+      "The reminder is scheduled and shown by your own device: there is no push service, no message server and nothing is sent to us. Turn it off at any time in Profile or in your phone settings.",
+    ],
+  },
+  {
+    id: "ratings",
+    title: "Ratings on Google Play",
+    body: [
+      "From time to time the app may ask Google Play to show its own rating card. The card is provided and handled by Google under the Google Privacy Policy. We do not see whether it was shown or what you did with it. Reviews you post on Google Play are public.",
     ],
   },
   {
@@ -118,7 +135,7 @@ export const PRIVACY_SECTIONS: { id: string; title: string; body: string[] }[] =
     id: "choices",
     title: "Your choices",
     body: [
-      "You can change your player name, turn haptics off or reset your progress in the Profile tab. Uninstalling the app permanently removes all locally stored data.",
+      "You can change your player name, turn sound, haptics and the daily reminder on or off, or reset your progress in the Profile tab. Uninstalling the app permanently removes all locally stored data.",
     ],
   },
   {

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Fruit Fiesta handles your data: no accounts, no ads, no tracking. Your progress stays on your device.",
   alternates: { canonical: "/privacy" },
-  openGraph: { type: "website", siteName: "Fruit Fiesta", url: "/privacy", images: "/opengraph-image.png", title: "Privacy Policy — Fruit Fiesta", description: "How Fruit Fiesta handles your data: no accounts, no ads, no tracking. Your progress stays on your device." },
-  twitter: { card: "summary_large_image", images: "/opengraph-image.png", title: "Privacy Policy — Fruit Fiesta", description: "How Fruit Fiesta handles your data: no accounts, no ads, no tracking. Your progress stays on your device." },
+  openGraph: { type: "website", siteName: "Fruit Fiesta", url: "/privacy", images: "/opengraph-image.png", title: "Privacy Policy | Fruit Fiesta", description: "How Fruit Fiesta handles your data: no accounts, no ads, no tracking. Your progress stays on your device." },
+  twitter: { card: "summary_large_image", images: "/opengraph-image.png", title: "Privacy Policy | Fruit Fiesta", description: "How Fruit Fiesta handles your data: no accounts, no ads, no tracking. Your progress stays on your device." },
 };
 
 export default function PrivacyPage() {

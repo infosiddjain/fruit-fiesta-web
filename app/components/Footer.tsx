@@ -11,7 +11,7 @@ export function Footer() {
         <div className="space-y-4">
           <Logo size={40} light />
           <p className="max-w-sm text-sm leading-relaxed">
-            Bite-sized fruit games for sharp minds and happy breaks. No ads, no accounts, no tracking.
+            Quick brain games and a new challenge every day. No ads, no accounts, no tracking.
           </p>
           <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 text-sm font-semibold text-blush hover:text-ivory">
             <LuMail className="h-4 w-4" /> {SITE.email}
@@ -21,7 +21,7 @@ export function Footer() {
             <SocialLinks />
           </div>
         </div>
-        <FooterCol title="Explore" links={[["/#games", "Games"], ["/#play", "Play in browser"], ["/#features", "Features"], ["/#download", "Download"]]} />
+        <FooterCol title="Explore" links={[["/#today", "Daily teaser"], ["/#games", "Games"], ["/#play", "Play in browser"], ["/#features", "Features"], ["/#download", "Download"]]} />
         <FooterCol
           title="Company"
           links={[

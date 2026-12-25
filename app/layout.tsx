@@ -8,11 +8,11 @@ const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["lati
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 const description =
-  "Six bite-sized fruit games across brain, arcade and word categories. No ads, no accounts, no tracking. Download Fruit Fiesta for Android.";
+  "Riddles, logic, memory and trivia with a new challenge every day. Eight quick brain games for Android. Offline, no ads, no tracking.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Fruit Fiesta — Juicy mini games for sharp minds", template: "%s — Fruit Fiesta" },
+  title: { default: "Fruit Fiesta: Daily brain games and riddles", template: "%s | Fruit Fiesta" },
   description,
   applicationName: SITE.name,
   authors: [{ name: SITE.developer }],
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   publisher: SITE.developer,
   category: "games",
   keywords: [
-    "fruit games", "mini games", "brain games", "memory match", "word scramble", "fruit quiz",
+    "brain games", "daily challenge", "riddles", "logic puzzles", "brain teasers", "offline games", "fruit games", "memory match", "word scramble", "fruit quiz",
     "arcade games", "casual games", "puzzle games", "no ads games", "kids games", "Android games",
   ],
   alternates: { canonical: "/" },
@@ -29,12 +29,12 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_US",
     url: "/",
-    title: "Fruit Fiesta — Juicy mini games for sharp minds",
+    title: "Fruit Fiesta: Daily brain games and riddles",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fruit Fiesta — Juicy mini games for sharp minds",
+    title: "Fruit Fiesta: Daily brain games and riddles",
     description,
   },
   robots: {
